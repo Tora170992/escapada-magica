@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d1226">
+<title>Te llegó una carta</title>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=EB+Garamond:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noche:#0d1226; --pergamino:#ead9ae; --tinta:#33230f; --suave:#6a5130;
+  --lacre:#7a1f2b; --oro:#e0b352; --luna:#c9cbe0;
+  --titulo:"IM Fell English",Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--noche)}
+body{color:var(--pergamino);font:400 19px/1.5 "EB Garamond",Georgia,serif;min-height:100dvh;overflow-x:hidden}
+h1,h2,h3{font-family:var(--titulo);font-weight:400;line-height:1.15;text-wrap:balance}
+button,a.boton{font:600 1.1rem "EB Garamond",Georgia,serif;cursor:pointer;border:0;border-radius:99px;min-height:52px;padding:10px 28px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
+[hidden]{display:none!important}
+.principal{background:var(--lacre);color:#fbefd0}
+.secundario{background:transparent;color:var(--tinta);box-shadow:inset 0 0 0 2px #33230f66}
+
+.pergamino{color:var(--tinta);border-radius:6px 10px 7px 12px;
+  background:radial-gradient(120% 90% at 50% 40%,transparent 55%,#8a5a1f55),radial-gradient(circle at 15% 20%,#c9a96655,transparent 35%),radial-gradient(circle at 85% 75%,#b8924e44,transparent 30%),var(--pergamino);
+  box-shadow:0 22px 50px #0009}
+
+/* Velas flotantes y castillo */
+.cielo{position:fixed;inset:0;pointer-events:none;z-index:0}
+.vela{position:absolute;width:7px;height:38px;border-radius:3px;background:linear-gradient(90deg,#fff3d6,#cdb98d);animation:flotar 5s ease-in-out infinite alternate}
+.vela::before{content:"";position:absolute;left:0;top:-15px;width:7px;height:13px;border-radius:50% 50% 45% 45%/65% 65% 35% 35%;background:#ffcf5c;box-shadow:0 0 18px 9px #ffb83d55}
+@keyframes flotar{to{transform:translateY(-18px)}}
+.castillo{position:absolute;bottom:0;left:0;width:100%;height:26vh}
+
+/* Carta */
+#pregunta{position:relative;z-index:1;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 20px 90px;text-align:center}
+#sobre{width:min(100%,360px);aspect-ratio:3/2.15;position:relative;border-radius:8px;padding:0;color:var(--tinta);background:var(--pergamino);box-shadow:0 22px 50px #0009;display:block}
+#sobre svg{position:absolute;inset:0;width:100%;height:100%}
+#sobre .para{position:absolute;left:0;right:0;bottom:9%;font:italic 1.15rem var(--titulo);padding:0 16px}
+.lacre{position:absolute;left:50%;top:50%;translate:-50% -50%;width:76px;height:76px;border-radius:47% 53% 50% 50%/52% 46% 54% 48%;background:var(--lacre);color:var(--pergamino);display:grid;place-items:center;font-size:34px;box-shadow:inset 0 0 0 7px #0003,0 5px 12px #0006}
+.toca{margin-top:22px;color:var(--luna);font-style:italic}
+.carta{width:min(100%,400px);padding:34px 22px 28px;animation:abrir .6s ease-out}
+@keyframes abrir{from{opacity:0;transform:scaleY(.15)}}
+.carta .escuela{font:italic 1.05rem var(--titulo);color:var(--suave);border-bottom:1px solid #33230f44;padding-bottom:10px;margin-bottom:18px}
+.carta h1{font-size:2rem}
+.carta #detalle{margin-top:14px;min-height:4.5em}
+.botones{margin-top:22px;display:flex;flex-direction:column;align-items:center;gap:14px}
+#si{transition:width .25s,min-height .25s,font-size .25s}
+#no{transition:transform .25s}
+#seguir{width:100%}
+
+/* Plan */
+#plan{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:44px 16px 220px}
+header{text-align:center}
+header h1{font-size:2.5rem;color:var(--oro)}
+header p{margin-top:12px}
+header .fecha{font:italic 1.3rem var(--titulo);color:var(--luna)}
+section{margin-top:44px}
+h2{font-size:1.8rem;margin-bottom:6px}
+.sub{color:var(--luna);font-style:italic;margin-bottom:18px}
+.mapa{padding:24px 20px}
+.mapa .juro{font:italic 1.15rem var(--titulo);text-align:center;margin-bottom:22px}
+.ruta{list-style:none}
+.ruta li{position:relative;padding:0 0 24px 34px}
+.ruta li::before{content:"👣";position:absolute;left:-2px;top:0;font-size:18px;filter:sepia(1) brightness(.5)}
+.ruta li::after{content:"";position:absolute;left:9px;top:30px;bottom:4px;border-left:2px dotted #33230f77}
+.ruta li:last-child{padding-bottom:0}
+.ruta li:last-child::after{display:none}
+.ruta time{display:block;color:var(--lacre);font-style:italic}
+.ruta strong{display:block;font:400 1.2rem var(--titulo)}
+.nota{color:var(--suave);font-size:.95rem;font-style:italic;margin-top:20px;text-align:center}
+
+.opcion{padding:0 0 22px;margin-top:22px;overflow:hidden;transition:outline-color .2s;outline:5px solid transparent}
+.opcion.elegida{outline-color:var(--oro)}
+.fotos{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.fotos img{flex:0 0 86%;height:230px;object-fit:cover;scroll-snap-align:start;background:#c9b17c}
+.cuerpo{padding:16px 18px 0}
+.cuerpo h3{font-size:1.55rem}
+.cuerpo ul{margin:12px 0;padding-left:20px}
+.cuerpo li{margin-bottom:3px}
+.horario{color:var(--suave);font-style:italic}
+.acciones{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+#final{text-align:center;margin-top:30px;padding:24px 20px}
+#final h3{font-size:1.5rem}
+#final a{margin-top:16px;width:100%}
+.baul{padding:22px 20px 22px 40px}
+.baul li{margin-bottom:6px}
+footer{text-align:center;margin-top:48px;font:italic 1.35rem var(--titulo);color:var(--oro)}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="cielo" aria-hidden="true">
+  <i class="vela" style="left:9%;top:9%"></i>
+  <i class="vela" style="left:27%;top:4%;animation-delay:-2s;scale:.7"></i>
+  <i class="vela" style="left:70%;top:6%;animation-delay:-3.5s"></i>
+  <i class="vela" style="left:90%;top:15%;animation-delay:-1s;scale:.75"></i>
+  <i class="vela" style="left:4%;top:44%;animation-delay:-4s;scale:.6"></i>
+  <i class="vela" style="left:94%;top:55%;animation-delay:-2.5s;scale:.6"></i>
+  <svg class="castillo" viewBox="0 0 400 160" preserveAspectRatio="xMidYMax slice">
+    <path fill="#070a18" d="M0 160v-38l40-14v-30h4l10-26 10 26h4v34l26-4V70h5l14-40 14 40h5v30h20V84h8v10h10V84h10v10h10V84h8v22h18V52h6l13-44 13 44h6v62h22V90h4l9-22 9 22h4v26l24 8V96h4l11-30 11 30h4v34l31 10v20Z"/>
+    <g fill="#e0b352"><path d="M52 90h4v8h-4zM110 80h5v10h-5zM110 100h5v10h-5zM160 112h5v9h-5zM240 66h5v10h-5zM240 94h5v10h-5zM298 104h4v8h-4zM357 108h4v8h-4z"/></g>
+  </svg>
+</div>
+
+<main id="pregunta">
+  <div id="cerrado">
+    <button id="sobre">
+      <svg viewBox="0 0 300 215" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 0 150 112 300 0M0 215l115-125M300 215 185 90" fill="none" stroke="#33230f55" stroke-width="2"/>
+      </svg>
+      <span class="lacre" aria-hidden="true">♥</span>
+      <span class="para">Para la bruja más linda</span>
+    </button>
+    <p class="toca">Te llegó una carta. Tocala para abrirla.</p>
+  </div>
+
+  <div class="carta pergamino" id="carta" hidden>
+    <p class="escuela">Escuela Bohemia de Magia y Escapadas</p>
+    <div aria-live="polite">
+      <h1 id="titulo" tabindex="-1">¿Te escapás conmigo?</h1>
+      <p id="detalle">Nos complace informarte que fuiste admitida a un fin de semana de magia, montaña y una noche juntos.</p>
+    </div>
+    <div class="botones">
+      <button id="si" class="principal">Sí</button>
+      <button id="no" class="secundario">No</button>
+      <button id="seguir" class="principal" hidden>Abrir el mapa</button>
+    </div>
+  </div>
+</main>
+
+<main id="plan" hidden>
+  <header>
+    <h1 tabindex="-1">Nuestra escapada mágica</h1>
+    <p class="fecha">Sábado 12 al domingo 13 de diciembre</p>
+    <p>Salimos de Carrillos Bajo, pasamos la mañana en La Gruta Bohemia y dormimos en la cabaña que vos elijás.</p>
+  </header>
+
+  <section class="mapa pergamino">
+    <p class="juro">Juro solemnemente que este paseo es para consentirte.</p>
+    <ol class="ruta">
+      <li><time>Sábado, 7:00 a. m.</time><strong>Salimos de Carrillos Bajo</strong>Unos 80 km, como 2 horas de camino.</li>
+      <li><time>9:15 a. m.</time><strong>Escuela Bohemia de Magia</strong>Recorrer los escenarios y tomarnos muchas fotos.</li>
+      <li><time>11:30 a. m.</time><strong>Cataratas y senderos</strong>Según las ganas y cómo esté el lugar.</li>
+      <li><time>12:30 p. m.</time><strong>Almuerzo</strong>El banquete para recuperar energías.</li>
+      <li><time>1:15 p. m.</time><strong>Rumbo a la cabaña</strong>Como una hora más, sin escoba.</li>
+      <li><time>Domingo 13</time><strong>Mañana tranquila</strong>Sin apuro, y de vuelta a casa.</li>
+    </ol>
+    <p class="nota">Travesura realizada. Las horas son aproximadas.</p>
+  </section>
+
+  <section>
+    <h2>La Gruta Bohemia</h2>
+    <p>Un lugar en Cartago inspirado en la magia y la fantasía, con su propia escuela de magia, cataratas y senderos entre la naturaleza.</p>
+  </section>
+
+  <section>
+    <h2>Elegí tu sala común</h2>
+    <p class="sub">Deslizá las fotos de cada cabaña.</p>
+
+    <article class="opcion pergamino" data-nombre="Cerro Verde">
+      <div class="fotos" tabindex="0" aria-label="Fotos de Cerro Verde">
+        <img src="fotos/cv5.webp" alt="Vista de Cartago desde Cerro Verde" loading="lazy">
+        <img src="fotos/cv6.webp" alt="Cabaña entre los árboles" loading="lazy">
+        <img src="fotos/cv3.webp" alt="Habitación de madera y piedra" loading="lazy">
+        <img src="fotos/cv4.webp" alt="Piscina" loading="lazy">
+        <img src="fotos/cv8.webp" alt="Mirador" loading="lazy">
+      </div>
+      <div class="cuerpo">
+        <h3>Cerro Verde Lodge &amp; Spa</h3>
+        <p>La de las alturas: cabaña privada con Cartago a tus pies.</p>
+        <ul>
+          <li>Jacuzzi privado con mirador</li>
+          <li>Desayuno típico incluido</li>
+          <li>Piscina temperada hasta las 7:00 p. m.</li>
+          <li>Sendero y mirador</li>
+          <li>Wi-Fi, tele, mini refri y microondas</li>
+        </ul>
+        <p class="horario">Entrada de 3:00 a 8:00 p. m. Salida hasta las 11:30 a. m.</p>
+        <div class="acciones">
+          <button class="elegir principal" aria-pressed="false">Quiero esta</button>
+          <a class="boton secundario" href="https://www.facebook.com/p/Cerro-Verde-Lodge-y-Spa-100064442661900/?locale=es_LA" target="_blank" rel="noopener">Ver Cerro Verde en Facebook</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="opcion pergamino" data-nombre="Posada Acevedo">
+      <div class="fotos" tabindex="0" aria-label="Fotos de Posada Acevedo">
+        <img src="fotos/pa3.jpg" alt="Jacuzzi dentro de la cabaña" loading="lazy">
+        <img src="fotos/pa2.jpg" alt="Fogata" loading="lazy">
+        <img src="fotos/pa4.jpg" alt="Habitación con cama grande" loading="lazy">
+        <img src="fotos/pa1.jpg" alt="Las cabañas por fuera" loading="lazy">
+      </div>
+      <div class="cuerpo">
+        <h3>Posada Acevedo</h3>
+        <p>La del fuego: cabaña de montaña en Río Regado, con vista al valle.</p>
+        <ul>
+          <li>Jacuzzi y patio</li>
+          <li>Fogata</li>
+          <li>Cama king</li>
+          <li>Wi-Fi y televisión</li>
+          <li>Parqueo gratis</li>
+          <li>5,0 de 5 en Airbnb (12 reseñas)</li>
+        </ul>
+        <p class="horario">Entrada de 2:00 a 9:00 p. m. Salida antes de las 11:00 a. m.</p>
+        <div class="acciones">
+          <button class="elegir principal" aria-pressed="false">Quiero esta</button>
+          <a class="boton secundario" href="https://www.facebook.com/p/Posada-Acevedo-61574875988728/" target="_blank" rel="noopener">Ver Posada Acevedo en Facebook</a>
+        </div>
+      </div>
+    </article>
+
+    <div id="final" class="pergamino" aria-live="polite" hidden>
+      <h3 id="elegido"></h3>
+      <a class="boton principal" id="avisar" target="_blank" rel="noopener">Lechuza por WhatsApp 🦉</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Para tu baúl</h2>
+    <ul class="baul pergamino">
+      <li>Ropa cómoda y zapatos con buen agarre</li>
+      <li>Capa impermeable</li>
+      <li>Una muda extra, por las cataratas</li>
+      <li>Vestido de baño para el jacuzzi</li>
+      <li>El teléfono cargado para las fotos</li>
+    </ul>
+  </section>
+
+  <footer>Una mañana de magia, una tarde para descansar y una noche para los dos.</footer>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+
+// Cada "No": [título, detalle, texto del botón No]
+const ruegos = [
+  ["¿Estás segura?", "Hermione ya habría hecho la maleta.", "Sí, segura"],
+  ["Pensalo mejor…", "El Sombrero Seleccionador dice que vos vas.", "Ya lo pensé"],
+  ["¿Segura segurísima?", "Hay jacuzzi, y no hace falta varita para usarlo.", "Que no"],
+  ["Me vas a romper el corazón 🥺", "Y eso no lo arregla ni un “Reparo”.", "No y no"],
+  ["Última oportunidad", "Si volvés a decir que no, te aplico un “Accio novia”.", "NO"]
+];
+let intentos = 0;
+
+$("sobre").onclick = () => {
+  $("cerrado").hidden = true;
+  $("carta").hidden = false;
+  $("titulo").focus({ preventScroll: true });
+};
+
+$("no").onclick = () => {
+  if (intentos < ruegos.length) {
+    const [t, d, n] = ruegos[intentos++];
+    $("titulo").textContent = t;
+    $("detalle").textContent = d;
+    $("no").textContent = n;
+    $("no").style.transform = `scale(${1 - intentos * .09})`;
+    // crece ocupando espacio (no con scale) para no tapar el texto
+    $("si").style.minHeight = `${52 + intentos * 12}px`;
+    $("si").style.width = `${30 + intentos * 14}%`;
+    $("si").style.fontSize = `${1.1 + intentos * .2}rem`;
+  } else {
+    terminar("Lo siento, sí vamos a salir 😌", "¡Expelliarmus! Tu “No” quedó desarmado. Andá alistando el baúl.");
+  }
+};
+
+$("si").onclick = () => terminar("¡Sabía que sí! ✨", "Diez puntos para vos. Mirá lo que nos espera.");
+
+function terminar(titulo, detalle) {
+  $("titulo").textContent = titulo;
+  $("detalle").textContent = detalle;
+  $("si").hidden = $("no").hidden = true;
+  $("seguir").hidden = false;
+  $("seguir").focus();
+}
+
+$("seguir").onclick = () => {
+  $("pregunta").hidden = true;
+  $("plan").hidden = false;
+  scrollTo(0, 0);
+  document.querySelector("#plan h1").focus({ preventScroll: true });
+};
+
+document.querySelectorAll(".opcion").forEach(op => {
+  op.querySelector(".elegir").onclick = () => {
+    document.querySelectorAll(".opcion").forEach(o => {
+      const esta = o === op;
+      o.classList.toggle("elegida", esta);
+      const b = o.querySelector(".elegir");
+      b.textContent = esta ? "Elegida ✓" : "Quiero esta";
+      b.setAttribute("aria-pressed", esta);
+    });
+    const nombre = op.dataset.nombre;
+    $("elegido").textContent = `Elegiste ${nombre}`;
+    $("avisar").href = "https://wa.me/?text=" + encodeURIComponent(`¡Sí vamos! ✨ Quiero quedarme en ${nombre}.`);
+    $("final").hidden = false;
+    $("final").scrollIntoView({ behavior: "smooth", block: "center" });
+  };
+});
+</script>
+</body>
+</html>
